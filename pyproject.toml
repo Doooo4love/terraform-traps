@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "terraform-traps"
+version = "0.1.0"
+description = "Scan Terraform files for traps: security groups open to 0.0.0.0/0, public S3 buckets, unencrypted storage, publicly accessible databases, IAM wildcard policies, hardcoded passwords, unpinned providers and modules, count renumbering, provisioners"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+
+[project.scripts]
+terraform-traps = "terraform_traps.cli:main"
+
+[tool.setuptools]
+packages = ["terraform_traps"]
